@@ -57,6 +57,7 @@ ENTRYPOINT ["sh", "-c", "\
     echo 'API_HOST: '$API_HOST && \
     echo 'API_PORT: '$API_PORT && \
     echo 'Starting Xvfb virtual display...' && \
+    rm -f /tmp/.X99-lock /tmp/.X11-unix/X99 && \
     Xvfb :99 -screen 0 1920x1080x24 -ac +extension GLX +render -noreset > /var/log/xvfb/xvfb.log 2>&1 & \
     XVFB_PID=$! && \
     sleep 2 && \
